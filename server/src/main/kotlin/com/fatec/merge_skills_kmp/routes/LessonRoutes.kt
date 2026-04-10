@@ -22,13 +22,13 @@ fun Route.lessonRoutes(supabase: SupabaseClient) {
                     call.respond(HttpStatusCode.BadRequest, mapOf("error" to "ID do curso inválido"))
                     return@get
                 }
-                
+
                 val lessons = supabase.postgrest["lessons"].select {
                     filter {
                         eq("course_id", courseId)
                     }
                 }.decodeList<Lesson>()
-                
+
                 call.respond(lessons)
             } catch (e: Exception) {
                 call.respond(HttpStatusCode.InternalServerError, mapOf("error" to e.message))
@@ -37,6 +37,16 @@ fun Route.lessonRoutes(supabase: SupabaseClient) {
     }
 
     route("/api/lessons") {
+
+        get {
+            try {
+                val lessons = supabase.postgrest["lessons"].select().decodeList<Lesson>()
+                call.respond(lessons)
+            } catch (e: Exception) {
+                call.respond(HttpStatusCode.InternalServerError, mapOf("error" to e.message))
+            }
+        }
+
         post {
             try {
                 val lesson = call.receive<LessonInsert>()
