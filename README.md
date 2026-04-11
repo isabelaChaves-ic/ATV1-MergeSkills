@@ -1,46 +1,38 @@
-This is a Kotlin Multiplatform project targeting Desktop (JVM), Server.
+# 🚀 MergeSkills KMP - Backend API (ATV1)
 
-* [/composeApp](./composeApp/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./composeApp/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./composeApp/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./composeApp/src/jvmMain/kotlin)
-    folder is the appropriate location.
+Este repositório contém a implementação da **Atividade Prática 1 (ATV1)** da disciplina de LDM. O objetivo do projeto foi expandir a API construída em sala de aula, aplicando os conceitos de roteamento modular no Ktor e comunicação com o banco de dados via Supabase.
 
-* [/server](./server/src/main/kotlin) is for the Ktor server application.
+## 📝 Sobre o Projeto
 
-* [/shared](./shared/src) is for the code that will be shared between all targets in the project.
-  The most important subfolder is [commonMain](./shared/src/commonMain/kotlin). If preferred, you
-  can add code to the platform-specific folders here too.
+O projeto é o servidor backend para o aplicativo educacional **MergeSkills**. Nesta etapa, foram criadas rotas do tipo `GET` para consultar todas as tabelas mapeadas nos DTOs da aplicação, permitindo a leitura dos dados populados no banco relacional (PostgreSQL).
 
-### Build and Run Desktop (JVM) Application
+## 🛠️ Tecnologias Utilizadas
 
-To build and run the development version of the desktop app, use the run configuration from the run widget
-in your IDE’s toolbar or run it directly from the terminal:
-- on macOS/Linux
-  ```shell
-  ./gradlew :composeApp:run
-  ```
-- on Windows
-  ```shell
-  .\gradlew.bat :composeApp:run
-  ```
+* **Kotlin**
+* **Ktor Server** (Netty)
+* **Supabase** (PostgREST)
+* **Kotlinx Serialization**
 
-### Build and Run Server
+## 📍 Endpoints Implementados
 
-To build and run the development version of the server, use the run configuration from the run widget
-in your IDE’s toolbar or run it directly from the terminal:
-- on macOS/Linux
-  ```shell
-  ./gradlew :server:run
-  ```
-- on Windows
-  ```shell
-  .\gradlew.bat :server:run
-  ```
+O roteamento principal delega as chamadas para arquivos de rotas modulares. Os seguintes endpoints foram implementados para leitura (GET):
 
----
+* `GET /api/users` - Retorna a lista de usuários.
+* `GET /api/courses` - Retorna a lista de cursos disponíveis.
+* `GET /api/lessons` - Retorna todas as lições cadastradas.
+* `GET /api/questions` - Retorna o banco de questões.
+* `GET /api/lesson-progress` - Retorna o progresso dos usuários nas lições.
+* `GET /api/question-attempts` - Retorna o histórico de tentativas das questões.
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+*(Endpoints adicionais como `GET /api/health`, `GET /api/courses/{id}/lessons` e rotas `POST` para criação de conteúdo desenvolvidas em aula também foram mantidas na arquitetura).*
+
+## ⚙️ Como Executar o Servidor
+
+1. Clone o repositório.
+2. Na raiz do projeto, crie um arquivo chamado `local.properties`.
+3. Adicione suas credenciais do Supabase no arquivo:
+   ```properties
+   SUPABASE_URL=sua_url_aqui
+   SUPABASE_KEY=sua_chave_anon_aqui
+
+### Isabela Chaves Pedroso | DSM 6
